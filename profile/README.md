@@ -1,0 +1,65 @@
+<p align="center">
+  <img src="victide-logo.svg" alt="VictiDE logo" height="112">
+</p>
+
+<h1 align="center">VictiDE</h1>
+
+<p align="center">A desktop environment for Linux on Wayland, written in Rust.</p>
+
+VictiDE is a desktop environment for Linux on Wayland, written in Rust. It is made of separate programs with clear borders: a compositor with its own renderer, a window manager, a scene runtime, a shell, a portal backend, shared settings and a launcher that starts and supervises them. Its priority is the quality of what is drawn: glass, blur, refraction and motion.
+
+![The VictiDE desktop: the bar, two desktop widgets and the dock over the default wallpaper](desktop.jpg)
+
+*Rendered by the project's end-to-end tests on software Vulkan; the dock entries are placeholders.*
+
+## The repositories
+
+| Repository | What it is | Written in |
+|---|---|---|
+| [victi-session](https://github.com/VictiDE/victi-session) | The VictiDE session launcher, the build of all nine parts, the packaging and the user manual. | Rust, shell, Python |
+| [limen](https://github.com/VictiDE/limen) | The VictiDE compositor: Wayland, its own wgpu renderer, glass materials. | Rust |
+| [limen-protocols](https://github.com/VictiDE/limen-protocols) | The `limen_*` Wayland protocols of VictiDE, as XML and generated Rust bindings. | XML, Rust |
+| [metator](https://github.com/VictiDE/metator) | The VictiDE window manager: scrolling, tiling and stacking; frames, switcher and overview. | Rust, Luau (user scripts) |
+| [scaena](https://github.com/VictiDE/scaena) | The VictiDE scene runtime: draws the desktop's scenes and runs their Luau logic; a fork of pleamar. | Rust, Luau |
+| [victi-shell](https://github.com/VictiDE/victi-shell) | The VictiDE shell: bar, dock, launcher, notifications, screen lock, login screen, and their supervisor. | scene language, Luau, Rust |
+| [victi-portal](https://github.com/VictiDE/victi-portal) | The VictiDE backend for xdg-desktop-portal: screen sharing, screenshots, appearance settings. | Rust |
+| [victi-config](https://github.com/VictiDE/victi-config) | The VictiDE settings: schema, defaults, loader and checker shared by every part. | Rust |
+| [victi-settings](https://github.com/VictiDE/victi-settings) | The VictiDE Settings window: changes the settings files so nobody has to edit TOML by hand. | Rust, scene language |
+
+Where to start reading: [victi-session](https://github.com/VictiDE/victi-session). Its README covers installing and first use, and its `docs/manual/` is the user manual.
+
+## Install
+
+On Arch Linux, from the AUR:
+
+```
+yay -S victi          # the meta package: builds and installs every part
+```
+
+`victi-git` builds the tips of `main` and `victi-bin` installs the release's prebuilt packages. Building from source, the build dependencies and notes for other distributions: [victi-session, "Install"](https://github.com/VictiDE/victi-session#install).
+
+## Status and limits
+
+Version 0.3.0; all nine repositories carry the same version and are released together. Linux on Wayland, x86_64.
+
+- Tested by the project's own suites on software Vulkan (lavapipe) and on one desktop computer: an NVIDIA GeForce RTX 4060 with NVIDIA's proprietary driver, one monitor, an Arch-based system.
+- Not tested: AMD and Intel graphics (Mesa's drivers), laptops, more than one real monitor, sleep and resume, a real screen reader, and VictiDE's own login screen with a real greetd.
+- Packages exist for Arch Linux only.
+
+The full list of what works and what does not is chapter 1 of the [manual](https://github.com/VictiDE/victi-session/blob/main/docs/manual/01-what-is-victide.md).
+
+## Problems and vulnerabilities
+
+Report a problem in the issue tracker of the repository it belongs to; when it is not clear which part is at fault, use [victi-session's](https://github.com/VictiDE/victi-session/issues) and attach the output of `victi-session --version --all`.
+
+Do not open a public issue for a vulnerability. Use GitHub's private vulnerability reporting on the repository concerned: its Security tab, "Report a vulnerability".
+
+## Licence
+
+| Repository | Licence |
+|---|---|
+| limen, metator, victi-shell, victi-portal, victi-config, victi-settings, victi-session | GPL-3.0-only |
+| limen-protocols | MIT |
+| scaena | BSD-3-Clause, as [pleamar](https://github.com/k4ditano/pleamar), which it is a fork of |
+
+Logo: the VictiDE logo (`victide-logo.svg`) is VictiDE's own artwork, Copyright (C) 2026 The VictiDE authors, under the GNU General Public License, version 3, as victi-settings (where it ships) records it.
