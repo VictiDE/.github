@@ -26,6 +26,45 @@ VictiDE is a desktop environment for Linux on Wayland, written in Rust. It is ma
 | [victi-config](https://github.com/VictiDE/victi-config) | The VictiDE settings: schema, defaults, loader and checker shared by every part. | Rust |
 | [victi-settings](https://github.com/VictiDE/victi-settings) | The VictiDE Settings window: changes the settings files so nobody has to edit TOML by hand. | Rust, scene language |
 
+How the parts fit together:
+
+```mermaid
+flowchart TD
+    victi_session["victi-session<br/>launcher: starts the parts, keeps them running"]
+    apps["applications<br/>X11 programs through xwayland-satellite"]
+    limen["limen<br/>compositor"]
+    limen_protocols["limen-protocols<br/>the limen_* protocol XML that limen and its clients share"]
+    metator["metator<br/>window manager"]
+    victi_shell["victi-shell<br/>bar, dock, lock, ..."]
+    victi_portal["victi-portal<br/>screenshots, screen casts"]
+    xdp["xdg-desktop-portal"]
+    scaena["scaena<br/>scene runtime: draws their frames, panels and dialogs"]
+    victi_settings["victi-settings<br/>the Settings window"]
+    victi_config["victi-config<br/>settings schema and defaults"]
+    files[("~/.config/victi/*.toml")]
+
+    victi_session -->|"starts"| limen
+    victi_session -.->|"starts"| metator
+    victi_session -.->|"starts"| victi_shell
+    victi_session -.->|"starts"| victi_portal
+    apps -->|"Wayland"| limen
+    metator -->|"window management, one client only"| limen
+    victi_shell -->|"layer shell, glass"| limen
+    victi_portal -->|"screen capture"| limen
+    victi_portal <-->|"D-Bus"| xdp
+    limen --- limen_protocols
+    metator -->|"drawn with"| scaena
+    victi_shell -->|"drawn with"| scaena
+    victi_portal -->|"drawn with"| scaena
+    victi_settings -->|"drawn with"| scaena
+    victi_settings -->|"writes"| files
+    files -->|"read by every part through"| victi_config
+
+    classDef here stroke:#888,stroke-width:4px
+```
+
+Solid arrows point from a client to what it uses; the launcher starts every part.
+
 Where to start reading: [victi-session](https://github.com/VictiDE/victi-session). Its README covers installing and first use, and its `docs/manual/` is the user manual.
 
 ## Install
