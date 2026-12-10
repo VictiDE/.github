@@ -77,6 +77,7 @@ From the release on, on Arch Linux, from the AUR:
 
 ```
 yay -S victi          # the meta package: builds and installs every part
+paru -S victi         # the same, with paru
 ```
 
 `victi-git` will build the tips of `main` and `victi-bin` will install the release's prebuilt packages. Building from source, the build dependencies and notes for other distributions: [victi-session, "Install"](https://github.com/VictiDE/victi-session#install).
