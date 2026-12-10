@@ -8,6 +8,10 @@
 
 VictiDE is a desktop environment for Linux on Wayland, written in Rust. It is made of separate programs with clear borders: a compositor with its own renderer, a window manager, a scene runtime, a shell, a portal backend, shared settings and a launcher that starts and supervises them. Its priority is the quality of what is drawn: glass, blur, refraction and motion.
 
+The whole desktop can change its look: three looks are built in (the default one, a classic one and a flat one with a panel and a menu), and a look can restyle the shell, the window frames, the lock screen's backdrop and the compositor's effects. Plugins written in Luau add indicators, widgets and shortcuts; each runs in its own sandboxed process with the permissions approved when it was installed.
+
+> **Before the first release.** Version 0.3.0 is being prepared. Until it is out, the repositories linked below are not public yet and there are no packages; this page describes what the release will contain.
+
 ![The VictiDE desktop: the bar, two desktop widgets and the dock over the default wallpaper](desktop.jpg)
 
 *Rendered by the project's end-to-end tests on software Vulkan; the dock entries are placeholders.*
@@ -69,21 +73,21 @@ Where to start reading: [victi-session](https://github.com/VictiDE/victi-session
 
 ## Install
 
-On Arch Linux, from the AUR:
+From the release on, on Arch Linux, from the AUR:
 
 ```
 yay -S victi          # the meta package: builds and installs every part
 ```
 
-`victi-git` builds the tips of `main` and `victi-bin` installs the release's prebuilt packages. Building from source, the build dependencies and notes for other distributions: [victi-session, "Install"](https://github.com/VictiDE/victi-session#install).
+`victi-git` will build the tips of `main` and `victi-bin` will install the release's prebuilt packages. Building from source, the build dependencies and notes for other distributions: [victi-session, "Install"](https://github.com/VictiDE/victi-session#install).
 
 ## Status and limits
 
-Version 0.3.0; all nine repositories carry the same version and are released together. Linux on Wayland, x86_64.
+Version 0.3.0 is in preparation; all nine repositories carry the same version and are released together. Linux on Wayland, x86_64.
 
 - Tested by the project's own suites on software Vulkan (lavapipe) and on one desktop computer: an NVIDIA GeForce RTX 4060 with NVIDIA's proprietary driver, one monitor, an Arch-based system.
 - Not tested: AMD and Intel graphics (Mesa's drivers), laptops, more than one real monitor, sleep and resume, a real screen reader, and VictiDE's own login screen with a real greetd.
-- Packages exist for Arch Linux only.
+- Packages are prepared for Arch Linux only.
 
 The full list of what works and what does not is chapter 1 of the [manual](https://github.com/VictiDE/victi-session/blob/main/docs/manual/01-what-is-victide.md).
 
