@@ -8,9 +8,11 @@
 
 VictiDE is a desktop environment for Linux on Wayland, written in Rust. It is made of separate programs with clear borders: a compositor with its own renderer, a window manager, a scene runtime, a shell, a portal backend, shared settings and a launcher that starts and supervises them. Its priority is the quality of what is drawn: glass, blur, refraction and motion.
 
-The whole desktop can change its look: three looks are built in (the default one, a classic one and a flat one with a panel and a menu), and a look can restyle the shell, the window frames, the lock screen's backdrop and the compositor's effects. Plugins written in Luau add indicators, widgets and shortcuts; each runs in its own sandboxed process with the permissions approved when it was installed.
+The whole desktop can change its look: three looks are built in (the default one, a classic one and a flat one with a panel and a menu), and a look can restyle the shell, the window frames, the lock screen's backdrop and the compositor's effects. A look can also be built on another one and change only what it wants to, and the parts of the panel, the menu and the tray can be hidden, moved and reordered in Settings.
 
-> **Before the first release.** Version 0.3.0 is being prepared. Until it is out, the repositories linked below are not public yet and there are no packages; this page describes what the release will contain.
+Plugins written in Luau add indicators, widgets, shortcuts, keyboard modes and key remaps; each runs in its own sandboxed process with the permissions approved when it was installed, and never sees the lock screen, a password prompt or a window marked secret.
+
+> **Before the first release.** Version 0.3.1 is being prepared. Until it is out, the repositories linked below are not public yet and there are no packages; this page describes what the release will contain.
 
 ![The VictiDE desktop: the bar, two desktop widgets and the dock over the default wallpaper](desktop.jpg)
 
@@ -84,7 +86,7 @@ paru -S victi         # the same, with paru
 
 ## Status and limits
 
-Version 0.3.0 is in preparation; all nine repositories carry the same version and are released together. Linux on Wayland, x86_64.
+Version 0.3.1 is in preparation; all nine repositories carry the same version and are released together. Linux on Wayland, x86_64.
 
 - Tested by the project's own suites on software Vulkan (lavapipe) and on one desktop computer: an NVIDIA GeForce RTX 4060 with NVIDIA's proprietary driver, one monitor, an Arch-based system.
 - Not tested: AMD and Intel graphics (Mesa's drivers), laptops, more than one real monitor, sleep and resume, a real screen reader, and VictiDE's own login screen with a real greetd.
