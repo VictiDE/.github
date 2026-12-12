@@ -12,7 +12,7 @@ The whole desktop can change its look: three looks are built in (the default one
 
 Plugins written in Luau add indicators, widgets, shortcuts, keyboard modes and key remaps; each runs in its own sandboxed process with the permissions approved when it was installed, and never sees the lock screen, a password prompt or a window marked secret.
 
-> **Before the first public release.** Versions up to 0.2.4 were not published; 0.3.1 is being prepared and will be the first. Until it is out, the repositories linked below are not public yet and there are no packages; this page describes what the release will contain.
+> **Before the first release.** The source is public; version 0.3.1 is being prepared and will be the first release (versions up to 0.2.4 were not published). Until it is out there are no packages, and `main` is work in progress.
 
 ![The VictiDE desktop: the bar, two desktop widgets and the dock over the default wallpaper](desktop.jpg)
 
