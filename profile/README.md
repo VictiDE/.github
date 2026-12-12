@@ -6,13 +6,13 @@
 
 <p align="center">A desktop environment for Linux on Wayland, written in Rust.</p>
 
-VictiDE is a desktop environment for Linux on Wayland, written in Rust. It is made of separate programs with clear borders: a compositor with its own renderer, a window manager, a scene runtime, a shell, a portal backend, shared settings and a launcher that starts and supervises them. Its priority is the quality of what is drawn: glass, blur, refraction and motion.
+VictiDE is made of separate programs with clear borders: a compositor with its own renderer, a window manager, a scene runtime, a shell, a portal backend, shared settings and a launcher that starts and supervises them. Its priority is the quality of what is drawn: glass, blur, refraction and motion.
 
 The whole desktop can change its look: three looks are built in (the default one, a classic one and a flat one with a panel and a menu), and a look can restyle the shell, the window frames, the lock screen's backdrop and the compositor's effects. A look can also be built on another one and change only what it wants to, and the parts of the panel, the menu and the tray can be hidden, moved and reordered in Settings.
 
 Plugins written in Luau add indicators, widgets, shortcuts, keyboard modes and key remaps; each runs in its own sandboxed process with the permissions approved when it was installed, and never sees the lock screen, a password prompt or a window marked secret.
 
-> **Before the first release.** Version 0.3.1 is being prepared. Until it is out, the repositories linked below are not public yet and there are no packages; this page describes what the release will contain.
+> **Before the first public release.** Versions up to 0.2.4 were not published; 0.3.1 is being prepared and will be the first. Until it is out, the repositories linked below are not public yet and there are no packages; this page describes what the release will contain.
 
 ![The VictiDE desktop: the bar, two desktop widgets and the dock over the default wallpaper](desktop.jpg)
 
@@ -27,7 +27,7 @@ Plugins written in Luau add indicators, widgets, shortcuts, keyboard modes and k
 | [limen-protocols](https://github.com/VictiDE/limen-protocols) | The `limen_*` Wayland protocols of VictiDE, as XML and generated Rust bindings. | XML, Rust |
 | [metator](https://github.com/VictiDE/metator) | The VictiDE window manager: scrolling, tiling and stacking; frames, switcher and overview. | Rust, Luau (user scripts) |
 | [scaena](https://github.com/VictiDE/scaena) | The VictiDE scene runtime: draws the desktop's scenes and runs their Luau logic; a fork of pleamar. | Rust, Luau |
-| [victi-shell](https://github.com/VictiDE/victi-shell) | The VictiDE shell: bar, dock, launcher, notifications, screen lock, login screen, and their supervisor. | scene language, Luau, Rust |
+| [victi-shell](https://github.com/VictiDE/victi-shell) | The VictiDE shell: bar, dock, launcher, notifications, desktop widgets, screen lock, login screen, the built-in looks, and the supervisor that runs them and the plugins. | Rust, scene language, Luau |
 | [victi-portal](https://github.com/VictiDE/victi-portal) | The VictiDE backend for xdg-desktop-portal: screen sharing, screenshots, appearance settings. | Rust |
 | [victi-config](https://github.com/VictiDE/victi-config) | The VictiDE settings: schema, defaults, loader and checker shared by every part. | Rust |
 | [victi-settings](https://github.com/VictiDE/victi-settings) | The VictiDE Settings window: changes the settings files so nobody has to edit TOML by hand. | Rust, scene language |
@@ -66,10 +66,9 @@ flowchart TD
     victi_settings -->|"writes"| files
     files -->|"read by every part through"| victi_config
 
-    classDef here stroke:#888,stroke-width:4px
 ```
 
-Solid arrows point from a client to what it uses; the launcher starts every part.
+Arrows point from a part to what it uses. The launcher starts every part: the compositor first, then the window manager, the shell and the portal (dotted arrows).
 
 Where to start reading: [victi-session](https://github.com/VictiDE/victi-session). Its README covers installing and first use, and its `docs/manual/` is the user manual.
 
@@ -90,7 +89,7 @@ Version 0.3.1 is in preparation; all nine repositories carry the same version an
 
 - Tested by the project's own suites on software Vulkan (lavapipe) and on one desktop computer: an NVIDIA GeForce RTX 4060 with NVIDIA's proprietary driver, one monitor, an Arch-based system.
 - Not tested: AMD and Intel graphics (Mesa's drivers), laptops, more than one real monitor, sleep and resume, a real screen reader, and VictiDE's own login screen with a real greetd.
-- Packages are prepared for Arch Linux only.
+- Packages are prepared for Arch Linux only. The Fedora spec and the Nix flake in victi-session are skeletons that were never built.
 
 The full list of what works and what does not is chapter 1 of the [manual](https://github.com/VictiDE/victi-session/blob/main/docs/manual/01-what-is-victide.md).
 
